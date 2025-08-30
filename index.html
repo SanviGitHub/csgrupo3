@@ -481,7 +481,10 @@ button:hover {
             <h2>Ecología y Consumo Consciente</h2>
 
             <p>La ecología no es solo una ciencia, es una forma de entender nuestra profunda conexión con la naturaleza. Cada decisión de compra que tomamos tiene un impacto directo en el medio ambiente y en la sociedad. El consumo consciente se trata de cuestionar nuestras necesidades, de dónde vienen los productos, y el impacto ambiental y social de su producción y desecho. Es una invitación a la reflexión y a la acción.</p>
+<div class="gallery">
 
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=250&q=80" alt="Bosque verde" />
+  </div>
              <p>Este enfoque nos permite alinear nuestros valores con nuestras acciones diarias, promoviendo un estilo de vida más armonioso con el planeta. 
 
         </section>
@@ -575,7 +578,10 @@ button:hover {
 <p>La energía eléctrica es la energía generada por el movimiento de partículas cargadas, como los electrones, a través de un conductor
 <p>La energía química es la energía almacenada en los enlaces de las moléculas y los átomos.
   
-       
+       <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=250&q=80" alt="Panel solar" />
+
+  </div>
      
      <div id="button" style="button
 
@@ -713,7 +719,41 @@ button2aa.addEventListener('click', () => {
     }
 
     animar();
+const images = document.querySelectorAll('.gallery img');
 
+images.forEach((img, index) => {
+
+  let direction = 1;      
+
+  let position = 0;
+
+  const maxMove = 15;
+
+  const speed = 0.2 + Math.random() * 0.2;
+
+  function animate() {
+
+    position += direction * speed;
+
+    if (position > maxMove || position < 0) {
+
+      direction *= -1;
+
+    }
+
+    img.style.top = position + 'px';
+
+    requestAnimationFrame(animate);
+
+  }
+
+  // Inicializar posición y animar
+
+  img.style.position = 'relative';
+
+  animate();
+
+});
 </script>
 
 </body>
